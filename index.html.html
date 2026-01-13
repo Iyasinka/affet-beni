@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Affet Beni</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(to top, #ff9a9e, #fad0c4);
+        font-family: 'Arial', sans-serif;
+    }
+
+    .message {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 48px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 0 0 15px rgba(0,0,0,0.3);
+        text-align: center;
+        z-index: 10;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: translate(-50%, -50%) scale(1); }
+        50% { transform: translate(-50%, -50%) scale(1.1); }
+        100% { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    .heart, .balloon {
+        position: absolute;
+        bottom: -50px;
+        animation: floatUp linear infinite;
+        opacity: 0.8;
+    }
+
+    .heart {
+        font-size: 24px;
+        color: red;
+    }
+
+    .balloon {
+        font-size: 30px;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(0);
+        }
+        to {
+            transform: translateY(-110vh);
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="message">TUĞBA<br>TELEFONUNU 
+    AÇMADIĞIM İÇİN ÖZÜR DİLERİMMMM❤️</div>
+
+<script>
+    const hearts = ["❤️", "💖", "💗"];
+    const balloons = ["🎈", "🎈", "🎈"];
+
+    function createElement(type) {
+        const el = document.createElement("div");
+        el.className = type;
+        el.innerHTML = type === "heart"
+            ? hearts[Math.floor(Math.random() * hearts.length)]
+            : balloons[Math.floor(Math.random() * balloons.length)];
+
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+        document.body.appendChild(el);
+
+        setTimeout(() => {
+            el.remove();
+        }, 8000);
+    }
+
+    setInterval(() => createElement("heart"), 300);
+    setInterval(() => createElement("balloon"), 600);
+</script>
+
+</body>
+</html>
